@@ -236,7 +236,7 @@ a:visited {
 }
 
 a:hover {
-  color: var(--color-brown-light);
+  color: var(--color-accent-hover);
   text-decoration-thickness: 2px;
 }
 
