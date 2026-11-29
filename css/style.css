@@ -1208,6 +1208,10 @@ iframe.caseImage {
 /* ===== Mobile ===== */
 
 @media only screen and (max-width: 767px) {
+  .aboutText br.brDesktop {
+    display: none;
+  }
+
   :root {
     --container-gutter: 1rem;
     --section-gap: var(--space-xl);
