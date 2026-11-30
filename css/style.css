@@ -12,6 +12,7 @@
 
   --color-accent: #9a4426;
   --color-accent-hover: #7a3520;
+  --color-status: #2e7d32;
 
   --font-heading: "Bricolage Grotesque", "Trebuchet MS", Arial, sans-serif;
 
@@ -400,7 +401,27 @@ iframe:focus-visible {
 }
 
 .home .heroStatus {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
   margin: 1.25rem 0 0.75rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  font-size: 0.9rem;
+}
+
+.home .heroStatus::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: calc((1.5em - 0.5rem) / 2);
+  border-radius: 50%;
+  background-color: var(--color-status);
 }
 
 .home .heroActions {
@@ -1297,6 +1318,10 @@ iframe.caseImage {
 
   .home .heroIntro {
     font-size: 1.15rem;
+  }
+
+  .home .heroStatus {
+    border-radius: 1rem;
   }
 
   .caseStudyGrid {
