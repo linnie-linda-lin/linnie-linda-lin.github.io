@@ -597,10 +597,10 @@ iframe:focus-visible {
    edges as the Projects grid. The square collage is sized so it ends
    about level with the text, while the text keeps lines under about
    90 characters.
-   The interview card below uses the same edges and grid: the
-   screenshot is as wide as the collage and the text starts where the
-   About text starts. The frame is a 1px shadow so it doesn't push the
-   screenshot off the collage's edges. */
+   The interview card below uses the same edges and grid: the frame
+   lines up with the collage, the screenshot sits a small gap inside
+   it, and the text starts where the About text starts. The frame is a
+   1px shadow so it doesn't push the card off the collage's edges. */
 @media only screen and (min-width: 1051px) {
   .aboutSection {
     --about-collage: 46;
@@ -622,21 +622,21 @@ iframe:focus-visible {
   .aboutFeature {
     display: grid;
     grid-template-columns:
-      calc(var(--about-collage) * 1cqw)
+      calc(var(--about-collage) * 1cqw - var(--space-s))
       minmax(0, 1fr);
     column-gap: var(--space-l);
     align-items: center;
-    padding: 0;
+    padding: var(--space-s);
     border: 0;
     box-shadow: 0 0 0 1px var(--color-divider);
   }
 
   .aboutFeature img {
-    border-radius: var(--radius-md) 0 0 var(--radius-md);
+    border-radius: var(--radius-md);
   }
 
   .aboutFeatureBody {
-    padding: var(--space-s) var(--space-m) var(--space-s) 0;
+    padding: 0 var(--space-s) 0 0;
   }
 
   .aboutFeature .csLabel {
@@ -1391,7 +1391,7 @@ iframe.caseImage {
   }
 }
 
-/* Image wrapped in a link to its full-size file (focus ring comes from a:focus-visible) */
+/* Image wrapped in a link (focus ring comes from a:focus-visible) */
 .csImageLink {
   display: block;
   border-radius: var(--radius-md);
