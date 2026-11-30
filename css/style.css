@@ -459,6 +459,12 @@ iframe:focus-visible {
   background-color: var(--color-status);
 }
 
+/* Lets the text shrink below its longest word, so a long word can't push the
+   page wider than the screen at narrow widths or high zoom */
+.home .heroStatusText {
+  min-width: 0;
+}
+
 .home .heroActions {
   display: flex;
   flex-wrap: wrap;
