@@ -148,10 +148,14 @@ header {
   color: var(--color-brown);
 }
 
+/* min-height (not height): the footer grows when the line wraps or text is zoomed */
 footer {
   background-color: var(--color-surface);
-  height: 6rem;
+  min-height: 6rem;
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .footerInfo {
@@ -159,8 +163,39 @@ footer {
   color: var(--color-brown);
   font-size: 1rem;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  padding: 2rem;
+  column-gap: 0.5em;
+  padding: var(--space-xs) var(--container-gutter);
+  text-align: center;
+}
+
+/* 44px tap height without making the footer taller than the text needs */
+a.footerLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Too narrow for one line: stack the two parts and drop the dot.
+   In em so it also kicks in at 200% zoom and with larger browser text. */
+@media only screen and (max-width: 30em) {
+  .footerInfo {
+    flex-direction: column;
+  }
+
+  .footerDot {
+    display: none;
+  }
+}
+
+/* Keep the footer link clear of the fixed "Til toppen" button,
+   which would otherwise cover it at the bottom of the page */
+@media only screen and (max-width: 40em) {
+  footer {
+    padding-bottom: calc(44px + var(--space-m) + var(--space-xs));
+  }
 }
 
 /* ===== Navigation ===== */
