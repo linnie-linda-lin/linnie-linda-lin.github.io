@@ -687,7 +687,7 @@ iframe:focus-visible {
    1px shadow so it doesn't push the card off the collage's edges. */
 @media only screen and (min-width: 1051px) {
   .aboutSection {
-    --about-collage: 46;
+    --about-collage: 49;
   }
 
   .aboutSection .aboutImage {
