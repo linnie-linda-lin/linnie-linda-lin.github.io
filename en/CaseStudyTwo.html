@@ -304,22 +304,24 @@
             />
             <figcaption><span lang="no">Klar for livet</span> on web and mobile</figcaption>
           </figure>
-          <iframe
-            class="caseImage"
-            height="500"
-            src="https://www.youtube.com/embed/KpIRFvI8nDc"
-            title="Klar for livet demo video on Rælingen municipality website"
-            allow="
-              accelerometer;
-              autoplay;
-              clipboard-write;
-              encrypted-media;
-              gyroscope;
-              picture-in-picture;
-            "
-            allowfullscreen
-          >
-          </iframe>
+          <div class="mediaFrame">
+            <iframe
+              class="caseImage"
+              height="500"
+              src="https://www.youtube.com/embed/KpIRFvI8nDc"
+              title="Klar for livet demo video on Rælingen municipality website"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+              "
+              allowfullscreen
+            >
+            </iframe>
+          </div>
           <h3 class="csSubTitle">Instruction videos with QR codes</h3>
           <p class="aboutText">
             The concept includes planned features such as personalised
@@ -334,20 +336,22 @@
               />
               <figcaption>QR code on a washing machine</figcaption>
             </figure>
-            <iframe
-              src="https://www.youtube.com/embed/RUuIVr1mesQ"
-              title="Klar for livet demo reel video on how to do laundry"
-              allow="
-                accelerometer;
-                autoplay;
-                clipboard-write;
-                encrypted-media;
-                gyroscope;
-                picture-in-picture;
-              "
-              allowfullscreen
-            >
-            </iframe>
+            <div class="mediaFrame">
+              <iframe
+                src="https://www.youtube.com/embed/RUuIVr1mesQ"
+                title="Klar for livet demo reel video on how to do laundry"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                "
+                allowfullscreen
+              >
+              </iframe>
+            </div>
           </div>
           <h3 class="csSubTitle">Roadmap</h3>
           <p class="aboutText">
@@ -445,5 +449,30 @@
         <a class="footerLink" href="https://github.com/linnie-linda-lin/linnie-linda-lin.github.io">View my code on GitHub</a>
       </p>
     </footer>
+    <script>
+      // Focus inside a YouTube player doesn't trigger :focus-within, so mark
+      // the wrapper while the player has focus (moving straight from one
+      // player to the next fires no event here, hence the check every 200 ms)
+      (() => {
+        let timer;
+        const sync = () => {
+          const active = document.activeElement;
+          document.querySelectorAll(".mediaFrame").forEach((frame) => {
+            frame.classList.toggle(
+              "hasFocus",
+              active?.tagName === "IFRAME" && frame.contains(active),
+            );
+          });
+        };
+        window.addEventListener("blur", () => {
+          sync();
+          timer = setInterval(sync, 200);
+        });
+        window.addEventListener("focus", () => {
+          clearInterval(timer);
+          sync();
+        });
+      })();
+    </script>
   </body>
 </html>

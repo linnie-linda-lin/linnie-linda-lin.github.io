@@ -306,22 +306,24 @@
             />
             <figcaption>Klar for livet på nett og mobil</figcaption>
           </figure>
-          <iframe
-            class="caseImage"
-            height="500"
-            src="https://www.youtube.com/embed/KpIRFvI8nDc"
-            title="Demovideo av Klar for livet på Rælingen kommunes nettside"
-            allow="
-              accelerometer;
-              autoplay;
-              clipboard-write;
-              encrypted-media;
-              gyroscope;
-              picture-in-picture;
-            "
-            allowfullscreen
-          >
-          </iframe>
+          <div class="mediaFrame">
+            <iframe
+              class="caseImage"
+              height="500"
+              src="https://www.youtube.com/embed/KpIRFvI8nDc"
+              title="Demovideo av Klar for livet på Rælingen kommunes nettside"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+              "
+              allowfullscreen
+            >
+            </iframe>
+          </div>
           <h3 class="csSubTitle">Instruksjonsvideoer med QR-koder</h3>
           <p class="aboutText">
             Konseptet har også planlagte funksjoner som personlige påminnelser
@@ -336,20 +338,22 @@
               />
               <figcaption>QR-kode på vaskemaskinen</figcaption>
             </figure>
-            <iframe
-              src="https://www.youtube.com/embed/RUuIVr1mesQ"
-              title="Demovideo om hvordan man vasker klær"
-              allow="
-                accelerometer;
-                autoplay;
-                clipboard-write;
-                encrypted-media;
-                gyroscope;
-                picture-in-picture;
-              "
-              allowfullscreen
-            >
-            </iframe>
+            <div class="mediaFrame">
+              <iframe
+                src="https://www.youtube.com/embed/RUuIVr1mesQ"
+                title="Demovideo om hvordan man vasker klær"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                "
+                allowfullscreen
+              >
+              </iframe>
+            </div>
           </div>
           <h3 class="csSubTitle">Veikart</h3>
           <p class="aboutText">
@@ -448,5 +452,30 @@
         <a class="footerLink" href="https://github.com/linnie-linda-lin/linnie-linda-lin.github.io">Se koden min på GitHub</a>
       </p>
     </footer>
+    <script>
+      // Focus inside a YouTube player doesn't trigger :focus-within, so mark
+      // the wrapper while the player has focus (moving straight from one
+      // player to the next fires no event here, hence the check every 200 ms)
+      (() => {
+        let timer;
+        const sync = () => {
+          const active = document.activeElement;
+          document.querySelectorAll(".mediaFrame").forEach((frame) => {
+            frame.classList.toggle(
+              "hasFocus",
+              active?.tagName === "IFRAME" && frame.contains(active),
+            );
+          });
+        };
+        window.addEventListener("blur", () => {
+          sync();
+          timer = setInterval(sync, 200);
+        });
+        window.addEventListener("focus", () => {
+          clearInterval(timer);
+          sync();
+        });
+      })();
+    </script>
   </body>
 </html>

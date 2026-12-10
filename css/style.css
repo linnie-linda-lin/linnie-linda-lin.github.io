@@ -347,8 +347,7 @@ main:focus {
 
 /* ===== Keyboard focus ===== */
 
-a:focus-visible,
-iframe:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--color-brown);
   outline-offset: 2px;
 }
@@ -1167,6 +1166,24 @@ iframe.caseImage {
 /* Keeps width/height attributes from stretching videos */
 video.caseImage {
   height: auto;
+}
+
+/* Embedded players. The video's controls get :focus-within. Focus inside a
+   YouTube iframe doesn't reach this page's CSS, so a small script on
+   CaseStudyTwo adds .hasFocus to the wrapper instead */
+.mediaFrame {
+  border-radius: var(--radius-md);
+}
+
+.mediaFrame > iframe,
+.mediaFrame > video {
+  display: block;
+}
+
+.mediaFrame:focus-within,
+.mediaFrame.hasFocus {
+  outline: 2px solid var(--color-brown);
+  outline-offset: 2px;
 }
 
 /* Two images side by side (one column on mobile) */
