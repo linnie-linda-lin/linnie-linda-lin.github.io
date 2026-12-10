@@ -1267,6 +1267,79 @@ video.caseImage {
   margin-bottom: 0;
 }
 
+/* --- Tables --- */
+
+/* Scrolls sideways on its own when the table is wider than the screen, so
+   the page never does. Focusable so keyboard users can scroll it too. */
+.csTableWrap {
+  margin: var(--space-l) 0 var(--space-xs);
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+}
+
+.csTableWrap:focus-visible {
+  outline: 2px solid var(--color-brown);
+  outline-offset: 2px;
+}
+
+.csTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.csTable caption {
+  margin-bottom: var(--space-xs);
+  font-weight: bold;
+  text-align: left;
+}
+
+.csTable th,
+.csTable td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--color-divider);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Values stay on one line; headers may wrap */
+.csTable td,
+.csTable tbody th {
+  white-space: nowrap;
+}
+
+.csTable thead th {
+  background-color: var(--color-surface);
+  vertical-align: bottom;
+}
+
+.csTable thead th:first-child {
+  border-top-left-radius: calc(var(--radius-md) - 1px);
+}
+
+.csTable thead th:last-child {
+  border-top-right-radius: calc(var(--radius-md) - 1px);
+}
+
+.csTable tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.csTable tbody th {
+  font-weight: normal;
+}
+
+.csSingle .csTableNote {
+  margin: 0 0 var(--space-paragraph);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--color-text-soft);
+}
+
 /* --- Edges --- */
 
 .csSingle > :first-child,
