@@ -1113,6 +1113,31 @@ main > section + .csSectionBlock {
   color: var(--color-brown-light);
 }
 
+/* Hypothesis answers: result label first, then hypothesis, then reason */
+.infoCardBox--hypothesis {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--space-m);
+  text-align: left;
+  hyphens: manual;
+}
+
+.infoCardBox--hypothesis .csLabel {
+  margin: 0 0 0.5rem;
+}
+
+.infoCardBox--hypothesis .infoCardLabel {
+  font-size: 1rem;
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+.infoCardBox--hypothesis .infoCardText {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 /* --- Images & video --- */
 
 .caseImage {
