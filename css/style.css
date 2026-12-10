@@ -839,6 +839,14 @@ main > section + .csSectionBlock {
   line-height: 1.3;
 }
 
+/* Stats inside Innsikt: the sentence below explains them, so no divider.
+   No auto-hyphens, so words stay whole in the narrow columns. */
+.csSummaryStats--insight {
+  padding-bottom: 0;
+  border-bottom: 0;
+  hyphens: manual;
+}
+
 .csSummaryNumber {
   display: block;
   font-family: var(--font-heading);
@@ -1331,6 +1339,11 @@ video.caseImage {
 
 .csTable tbody th {
   font-weight: normal;
+}
+
+/* Long row headers (statements) may wrap, so the table fits small screens */
+.csTable--wrapRowHeaders tbody th {
+  white-space: normal;
 }
 
 .csSingle .csTableNote {
